@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<!-- saved from url=(0014)about:internet -->
+<html lang="es"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Mis Objetivos</title>
+<link href="./Mis Objetivos_files/css2" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#F7F5F0;--surface:#FFFFFF;--border:#E8E4DC;--border2:#D4CFBF;
+  --text:#1A1A1A;--muted:#8A8680;--hint:#B5B0A8;
+  --green:#2D6A4F;--green-light:#E8F4EE;--green-mid:#B7DFD0;
+  --yellow:#B45309;--yellow-light:#FEF3C7;--yellow-bg:#FFFBEB;
+  --red:#DC2626;--red-light:#FEE2E2;
+  --blue:#1D4ED8;--blue-light:#DBEAFE;
+  --gray:#F1EFE8;--radius:14px;--radius-sm:8px;
+}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'DM Serif Display',serif;font-weight:400}
+button{cursor:pointer;font-family:'DM Sans',sans-serif}
+input,select,textarea{font-family:'DM Sans',sans-serif}
+
+.app{max-width:680px;margin:0 auto;padding:1.5rem 1rem 7rem}
+
+/* TOP */
+.top{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:1.5rem}
+.top h1{font-size:30px;line-height:1.1}
+.top-date{font-size:12px;color:var(--muted);text-align:right}
+
+/* TABS */
+.tabs{display:flex;gap:3px;background:var(--border);border-radius:10px;padding:3px;margin-bottom:1.25rem}
+.tab{flex:1;text-align:center;padding:7px 4px;border-radius:8px;font-size:12px;cursor:pointer;color:var(--muted);border:none;background:transparent;transition:.15s;font-family:'DM Sans',sans-serif}
+.tab.active{background:var(--surface);color:var(--text);font-weight:500}
+
+/* SUMMARY */
+.summary{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:1.25rem}
+.sum-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px 8px;text-align:center}
+.sum-num{font-size:20px;font-weight:500}
+.sum-label{font-size:10px;color:var(--muted);margin-top:2px;text-transform:uppercase;letter-spacing:.4px}
+
+/* GOAL CARD */
+.goal-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.1rem 1.25rem;margin-bottom:10px;transition:.15s}
+.goal-card:hover{border-color:var(--border2)}
+.gc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px}
+.gc-name{font-size:15px;font-weight:500;flex:1}
+.gc-badges{display:flex;gap:4px;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end}
+.badge{font-size:10px;padding:2px 8px;border-radius:20px;font-weight:500;white-space:nowrap}
+.b-diario{background:#EDE9FE;color:#5B21B6}
+.b-semanal{background:#DBEAFE;color:#1E40AF}
+.b-mensual{background:#FCE7F3;color:#9D174D}
+.b-anual{background:#D1FAE5;color:#065F46}
+.b-recurrente{background:var(--gray);color:var(--muted)}
+.gc-meta{font-size:12px;color:var(--muted);margin-bottom:10px}
+.gc-progress{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.bar-bg{flex:1;height:5px;background:var(--border);border-radius:3px;overflow:hidden}
+.bar-fill{height:100%;border-radius:3px;transition:width .5s}
+.pct{font-size:13px;font-weight:500;min-width:38px;text-align:right}
+.gc-counts{font-size:12px;color:var(--muted);margin-bottom:10px}
+.gc-bottom{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.status-chip{font-size:11px;padding:3px 10px;border-radius:20px;font-weight:500}
+.s-completado{background:var(--green-light);color:var(--green)}
+.s-progreso{background:var(--yellow-light);color:var(--yellow)}
+.s-pendiente{background:var(--gray);color:var(--muted)}
+.s-vencido{background:var(--red-light);color:var(--red)}
+.gc-btns{display:flex;gap:5px}
+.btn-xs{font-size:11px;padding:3px 9px;border-radius:6px;border:1px solid var(--border);background:transparent;color:var(--muted);transition:.12s}
+.btn-xs:hover{background:var(--gray);color:var(--text)}
+.btn-xs.red:hover{background:var(--red-light);color:var(--red);border-color:#FECACA}
+
+/* RACHA */
+.racha{font-size:11px;color:var(--green);font-weight:500;margin-bottom:4px}
+
+/* REGISTRAR */
+.section-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem;margin-bottom:12px}
+.section-card h3{font-size:20px;margin-bottom:12px}
+.reg-select{width:100%;margin-bottom:8px;font-size:14px;padding:9px 12px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--surface);color:var(--text)}
+.reg-textarea{width:100%;font-size:14px;resize:vertical;min-height:72px;margin-bottom:8px;padding:9px 12px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--surface);color:var(--text)}
+.reg-valor-row{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+.reg-valor-row label{font-size:13px;color:var(--muted);white-space:nowrap}
+.reg-valor-row input{width:80px;font-size:14px;padding:7px 10px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--surface);color:var(--text)}
+.btn-primary{background:var(--green);color:#fff;border:none;padding:10px 20px;border-radius:var(--radius-sm);font-size:14px;font-weight:500;transition:.15s;width:100%}
+.btn-primary:hover{background:#235C42}
+
+/* HISTORIAL */
+.hist-item{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)}
+.hist-item:last-child{border-bottom:none}
+.hist-dot{width:7px;height:7px;border-radius:50%;background:var(--green);margin-top:7px;flex-shrink:0}
+.hist-body{flex:1}
+.hist-obj{font-size:13px;font-weight:500}
+.hist-nota{font-size:13px;color:var(--muted)}
+.hist-fecha{font-size:11px;color:var(--hint);margin-top:1px}
+
+/* FORM */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.form-full{grid-column:1/-1}
+.fg{display:flex;flex-direction:column;gap:3px}
+.fg label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
+.fg input,.fg select,.fg textarea{font-size:14px;padding:8px 11px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--surface);color:var(--text)}
+.fg textarea{resize:none;height:60px}
+.toggle-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--border);margin-top:4px}
+.toggle-row label{font-size:14px;flex:1}
+.toggle{width:40px;height:22px;border-radius:11px;background:var(--border2);border:none;position:relative;transition:.2s;cursor:pointer}
+.toggle.on{background:var(--green)}
+.toggle::after{content:'';position:absolute;width:16px;height:16px;background:#fff;border-radius:50%;top:3px;left:3px;transition:.2s}
+.toggle.on::after{left:21px}
+
+/* RESUMEN */
+.res-card{background:var(--green-light);border:1px solid var(--green-mid);border-radius:var(--radius);padding:1.25rem;margin-bottom:12px}
+.res-card h3{font-size:20px;color:var(--green);margin-bottom:12px}
+.res-section{margin-bottom:12px}
+.res-section h4{font-size:11px;font-weight:500;color:var(--green);text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px}
+.res-item{font-size:14px;color:#1A4235;padding:2px 0}
+
+/* HISTORIAL PERÍODOS */
+.period-hist{margin-top:8px}
+.period-row{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--border);font-size:13px}
+.period-row:last-child{border-bottom:none}
+.period-label{color:var(--muted)}
+.period-val{font-weight:500}
+.period-ok{color:var(--green)}
+.period-no{color:var(--red)}
+
+/* MODAL */
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:200;align-items:flex-end;justify-content:center;padding:0}
+.overlay.open{display:flex}
+.modal{background:var(--surface);border-radius:var(--radius) var(--radius) 0 0;padding:1.5rem;width:100%;max-width:680px;max-height:85vh;overflow-y:auto}
+.modal h3{font-size:22px;margin-bottom:1rem}
+.modal-footer{display:flex;justify-content:flex-end;gap:8px;margin-top:1rem;padding-top:1rem;border-top:1px solid var(--border)}
+.btn-sec{background:transparent;border:1px solid var(--border);padding:8px 16px;border-radius:var(--radius-sm);font-size:14px;color:var(--muted)}
+.btn-sec:hover{background:var(--gray)}
+
+/* BOTTOM NAV */
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:var(--surface);border-top:1px solid var(--border);display:flex;z-index:100;padding-bottom:env(safe-area-inset-bottom)}
+.nav-btn{flex:1;padding:12px 0 10px;border:none;background:transparent;font-size:11px;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px;transition:.12s}
+.nav-btn.active{color:var(--green)}
+.nav-icon{font-size:20px;line-height:1}
+
+.empty{text-align:center;padding:3rem 1rem;color:var(--muted)}
+.empty-icon{font-size:36px;margin-bottom:10px}
+
+@media(max-width:420px){
+  .summary{grid-template-columns:repeat(2,1fr)}
+  .form-grid{grid-template-columns:1fr}
+  .form-full{grid-column:1}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <div><h1>Mis<br>Objetivos</h1></div>
+    <div class="top-date" id="fecha-hoy">domingo, 3 de mayo</div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab" onclick="setTab(&#39;diario&#39;)">Diario</button>
+    <button class="tab" onclick="setTab(&#39;semanal&#39;)">Semanal</button>
+    <button class="tab" onclick="setTab(&#39;mensual&#39;)">Mensual</button>
+    <button class="tab" onclick="setTab(&#39;anual&#39;)">Anual</button>
+    <button class="tab active" onclick="setTab(&#39;todos&#39;)">Todos</button>
+  </div>
+
+  <div class="summary">
+    <div class="sum-card"><div class="sum-num" id="s-total">5</div><div class="sum-label">Total</div></div>
+    <div class="sum-card"><div class="sum-num" style="color:var(--green)" id="s-comp">2</div><div class="sum-label">Cumplidos</div></div>
+    <div class="sum-card"><div class="sum-num" style="color:var(--yellow)" id="s-prog">3</div><div class="sum-label">En progreso</div></div>
+    <div class="sum-card"><div class="sum-num" style="color:var(--red)" id="s-desc">0</div><div class="sum-label">Descuidados</div></div>
+  </div>
+
+  <!-- VISTAS -->
+  <div id="view-objetivos"><div class="goal-card">
+        <div class="gc-top">
+          <div class="gc-name">Ir al gimnasio 3 veces por semana</div>
+          <div class="gc-badges">
+            <span class="badge b-semanal">semanal</span>
+            <span class="badge b-recurrente">↻ recurrente</span>
+          </div>
+        </div>
+        <div class="gc-meta">Salud · 27 abr. – 3 may.</div>
+        
+        <div class="gc-progress">
+          <div class="bar-bg"><div class="bar-fill" style="width:67%;background:var(--yellow)"></div></div>
+          <span class="pct">67%</span>
+        </div>
+        <div class="gc-counts">2 / 3 veces este período</div>
+        <div class="gc-bottom">
+          <span class="status-chip s-progreso">En progreso</span>
+          <div class="gc-btns">
+            <button class="btn-xs" onclick="verHistorial(1)">Historial</button>
+            <button class="btn-xs" onclick="editarObj(1)">Editar</button>
+            <button class="btn-xs red" onclick="eliminarObj(1)">Eliminar</button>
+          </div>
+        </div>
+      </div><div class="goal-card">
+        <div class="gc-top">
+          <div class="gc-name">Leer 10 páginas por día</div>
+          <div class="gc-badges">
+            <span class="badge b-diario">diario</span>
+            <span class="badge b-recurrente">↻ recurrente</span>
+          </div>
+        </div>
+        <div class="gc-meta">Educación · 3 may.</div>
+        
+        <div class="gc-progress">
+          <div class="bar-bg"><div class="bar-fill" style="width:100%;background:var(--green)"></div></div>
+          <span class="pct">100%</span>
+        </div>
+        <div class="gc-counts">12 / 10 páginas este período</div>
+        <div class="gc-bottom">
+          <span class="status-chip s-completado">✓ Completado</span>
+          <div class="gc-btns">
+            <button class="btn-xs" onclick="verHistorial(2)">Historial</button>
+            <button class="btn-xs" onclick="editarObj(2)">Editar</button>
+            <button class="btn-xs red" onclick="eliminarObj(2)">Eliminar</button>
+          </div>
+        </div>
+      </div><div class="goal-card">
+        <div class="gc-top">
+          <div class="gc-name">Ahorrar $500 por mes</div>
+          <div class="gc-badges">
+            <span class="badge b-mensual">mensual</span>
+            <span class="badge b-recurrente">↻ recurrente</span>
+          </div>
+        </div>
+        <div class="gc-meta">Finanzas · mayo de 2026</div>
+        
+        <div class="gc-progress">
+          <div class="bar-bg"><div class="bar-fill" style="width:40%;background:var(--red)"></div></div>
+          <span class="pct">40%</span>
+        </div>
+        <div class="gc-counts">200 / 500 $ este período</div>
+        <div class="gc-bottom">
+          <span class="status-chip s-progreso">En progreso</span>
+          <div class="gc-btns">
+            <button class="btn-xs" onclick="verHistorial(3)">Historial</button>
+            <button class="btn-xs" onclick="editarObj(3)">Editar</button>
+            <button class="btn-xs red" onclick="eliminarObj(3)">Eliminar</button>
+          </div>
+        </div>
+      </div><div class="goal-card">
+        <div class="gc-top">
+          <div class="gc-name">Estudiar inglés 5 veces por semana</div>
+          <div class="gc-badges">
+            <span class="badge b-semanal">semanal</span>
+            <span class="badge b-recurrente">↻ recurrente</span>
+          </div>
+        </div>
+        <div class="gc-meta">Educación · 27 abr. – 3 may.</div>
+        
+        <div class="gc-progress">
+          <div class="bar-bg"><div class="bar-fill" style="width:40%;background:var(--red)"></div></div>
+          <span class="pct">40%</span>
+        </div>
+        <div class="gc-counts">2 / 5 veces este período</div>
+        <div class="gc-bottom">
+          <span class="status-chip s-progreso">En progreso</span>
+          <div class="gc-btns">
+            <button class="btn-xs" onclick="verHistorial(4)">Historial</button>
+            <button class="btn-xs" onclick="editarObj(4)">Editar</button>
+            <button class="btn-xs red" onclick="eliminarObj(4)">Eliminar</button>
+          </div>
+        </div>
+      </div><div class="goal-card">
+        <div class="gc-top">
+          <div class="gc-name">Dormir antes de las 23hs</div>
+          <div class="gc-badges">
+            <span class="badge b-diario">diario</span>
+            <span class="badge b-recurrente">↻ recurrente</span>
+          </div>
+        </div>
+        <div class="gc-meta">Salud · 3 may.</div>
+        
+        <div class="gc-progress">
+          <div class="bar-bg"><div class="bar-fill" style="width:100%;background:var(--green)"></div></div>
+          <span class="pct">100%</span>
+        </div>
+        <div class="gc-counts">1 / 1 vez este período</div>
+        <div class="gc-bottom">
+          <span class="status-chip s-completado">✓ Completado</span>
+          <div class="gc-btns">
+            <button class="btn-xs" onclick="verHistorial(5)">Historial</button>
+            <button class="btn-xs" onclick="editarObj(5)">Editar</button>
+            <button class="btn-xs red" onclick="eliminarObj(5)">Eliminar</button>
+          </div>
+        </div>
+      </div></div>
+  <div id="view-registrar" style="display:none">
+    <div class="section-card">
+      <h3>Registrar avance</h3>
+      <select class="reg-select" id="reg-obj"><option value="">Seleccioná un objetivo...</option></select>
+      <textarea class="reg-textarea" id="reg-nota" placeholder="Ej: &quot;Fui al gym, hice piernas 45 min&quot; o &quot;Leí 12 páginas&quot;"></textarea>
+      <div class="reg-valor-row">
+        <label>Cantidad:</label>
+        <input type="number" id="reg-valor" value="1" min="0.1" step="any">
+        <span id="reg-unidad-label" style="font-size:13px;color:var(--muted)"></span>
+      </div>
+      <button class="btn-primary" onclick="registrarAvance()">Registrar avance</button>
+    </div>
+    <div class="section-card">
+      <h3>Historial reciente</h3>
+      <div id="hist-reciente"></div>
+    </div>
+  </div>
+
+  <div id="view-agregar" style="display:none">
+    <div class="section-card">
+      <h3>Nuevo objetivo</h3>
+      <div class="form-grid">
+        <div class="fg form-full"><label>Nombre</label><input type="text" id="n-nombre" placeholder="Ej: Ir al gimnasio 3 veces por semana"></div>
+        <div class="fg"><label>Tipo</label>
+          <select id="n-tipo">
+            <option value="diario">Diario</option>
+            <option value="semanal">Semanal</option>
+            <option value="mensual">Mensual</option>
+            <option value="anual">Anual</option>
+          </select>
+        </div>
+        <div class="fg"><label>Categoría</label>
+          <select id="n-cat">
+            <option>Salud</option><option>Educación</option><option>Finanzas</option>
+            <option>Personal</option><option>Trabajo</option><option>Otro</option>
+          </select>
+        </div>
+        <div class="fg"><label>Meta numérica</label><input type="number" id="n-meta" min="0.1" step="any" placeholder="Ej: 3"></div>
+        <div class="fg"><label>Unidad</label><input type="text" id="n-unidad" placeholder="Ej: veces, páginas, $"></div>
+        <div class="fg"><label>Fecha inicio</label><input type="date" id="n-inicio"></div>
+        <div class="fg"><label>Fecha límite</label><input type="date" id="n-fin"></div>
+        <div class="fg form-full"><label>Notas (opcional)</label><textarea id="n-notas" placeholder="Contexto adicional..."></textarea></div>
+      </div>
+      <div class="toggle-row">
+        <label>Objetivo recurrente (se limpia cada período y guarda historial)</label>
+        <button class="toggle on" id="toggle-rec" onclick="toggleRec()"></button>
+      </div>
+      <br>
+      <button class="btn-primary" onclick="agregarObjetivo()">Guardar objetivo</button>
+    </div>
+  </div>
+
+  <div id="view-resumen" style="display:none">
+    <div class="res-card" id="resumen-box"></div>
+  </div>
+</div>
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav">
+  <button class="nav-btn active" id="nav-objetivos" onclick="setView(&#39;objetivos&#39;)"><span class="nav-icon">◎</span>Objetivos</button>
+  <button class="nav-btn" id="nav-registrar" onclick="setView(&#39;registrar&#39;)"><span class="nav-icon">＋</span>Registrar</button>
+  <button class="nav-btn" id="nav-agregar" onclick="setView(&#39;agregar&#39;)"><span class="nav-icon">✦</span>Nuevo</button>
+  <button class="nav-btn" id="nav-resumen" onclick="setView(&#39;resumen&#39;)"><span class="nav-icon">◈</span>Resumen</button>
+</nav>
+
+<!-- MODAL HISTORIAL PERÍODOS -->
+<div class="overlay" id="m-hist">
+  <div class="modal">
+    <h3 id="mh-title">Ir al gimnasio 3 veces por semana</h3>
+    <div id="mh-body">
+    <p style="font-size:13px;color:var(--muted);margin-bottom:12px">1 de 2 períodos cumplidos · 50% de consistencia</p>
+    <div class="period-hist">
+      
+        <div class="period-row">
+          <span class="period-label">27 abr. – 3 may. <em>(actual)</em></span>
+          <span class="period-val period-no">2/3 veces · 67%</span>
+        </div>
+      
+        <div class="period-row">
+          <span class="period-label">20 abr. – 26 abr.</span>
+          <span class="period-val period-ok">3/3 veces · 100% ✓</span>
+        </div>
+      
+    </div>
+  </div>
+    <div class="modal-footer"><button class="btn-sec" onclick="closeM(&#39;m-hist&#39;)">Cerrar</button></div>
+  </div>
+</div>
+
+<!-- MODAL EDITAR -->
+<div class="overlay" id="m-edit">
+  <div class="modal">
+    <h3>Editar objetivo</h3>
+    <div class="form-grid">
+      <div class="fg form-full"><label>Nombre</label><input type="text" id="e-nombre"></div>
+      <div class="fg"><label>Meta</label><input type="number" id="e-meta" min="0.1" step="any"></div>
+      <div class="fg"><label>Unidad</label><input type="text" id="e-unidad"></div>
+      <div class="fg"><label>Fecha límite</label><input type="date" id="e-fin"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-sec" onclick="closeM(&#39;m-edit&#39;)">Cancelar</button>
+      <button class="btn-primary" style="width:auto;padding:8px 20px" onclick="guardarEdit()">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── UTILS ──────────────────────────────────────────────
+const TODAY = new Date(); TODAY.setHours(0,0,0,0);
+
+function fmtDate(d){
+  return new Date(d).toLocaleDateString('es-UY',{day:'numeric',month:'short',year:'numeric'});
+}
+function fmtShort(d){
+  return new Date(d).toLocaleDateString('es-UY',{day:'numeric',month:'short'});
+}
+function weekStart(d){
+  const dt=new Date(d); dt.setHours(0,0,0,0);
+  const day=dt.getDay(); dt.setDate(dt.getDate()-(day===0?6:day-1)); return dt;
+}
+function monthStart(d){return new Date(new Date(d).getFullYear(),new Date(d).getMonth(),1)}
+function yearStart(d){return new Date(new Date(d).getFullYear(),0,1)}
+function periodStart(d,tipo){
+  if(tipo==='diario'){const dt=new Date(d);dt.setHours(0,0,0,0);return dt}
+  if(tipo==='semanal')return weekStart(d);
+  if(tipo==='mensual')return monthStart(d);
+  return yearStart(d);
+}
+function periodLabel(tipo, date){
+  const d=new Date(date);
+  if(tipo==='diario')return fmtShort(d);
+  if(tipo==='semanal'){const ws=weekStart(d);const we=new Date(ws);we.setDate(we.getDate()+6);return fmtShort(ws)+' – '+fmtShort(we)}
+  if(tipo==='mensual')return d.toLocaleDateString('es-UY',{month:'long',year:'numeric'});
+  return d.getFullYear().toString();
+}
+function nextPeriod(tipo, date){
+  const d=new Date(date);
+  if(tipo==='diario'){d.setDate(d.getDate()+1);return d}
+  if(tipo==='semanal'){d.setDate(d.getDate()+7);return d}
+  if(tipo==='mensual'){d.setMonth(d.getMonth()+1);return d}
+  d.setFullYear(d.getFullYear()+1);return d;
+}
+
+// ── ESTADO ─────────────────────────────────────────────
+let objetivos = JSON.parse(localStorage.getItem('obj3')||'[]');
+let registros = JSON.parse(localStorage.getItem('reg3')||'[]');
+let tabActual = 'todos';
+let viewActual = 'objetivos';
+let recurrente = true;
+let editId = null;
+
+// Datos de ejemplo
+if(!objetivos.length){
+  const hoy = TODAY.toISOString();
+  const lunesPasado = new Date(weekStart(TODAY)); lunesPasado.setDate(lunesPasado.getDate()-7);
+  objetivos=[
+    {id:1,nombre:'Ir al gimnasio 3 veces por semana',tipo:'semanal',cat:'Salud',meta:3,unidad:'veces',inicio:new Date(weekStart(TODAY).getTime()-7*86400000).toISOString(),fin:'2026-12-31',notas:'',recurrente:true},
+    {id:2,nombre:'Leer 10 páginas por día',tipo:'diario',cat:'Educación',meta:10,unidad:'páginas',inicio:new Date(TODAY.getTime()-2*86400000).toISOString(),fin:'2026-12-31',notas:'',recurrente:true},
+    {id:3,nombre:'Ahorrar $500 por mes',tipo:'mensual',cat:'Finanzas',meta:500,unidad:'$',inicio:monthStart(TODAY).toISOString(),fin:'2026-12-31',notas:'',recurrente:true},
+    {id:4,nombre:'Estudiar inglés 5 veces por semana',tipo:'semanal',cat:'Educación',meta:5,unidad:'veces',inicio:new Date(weekStart(TODAY).getTime()-7*86400000).toISOString(),fin:'2026-12-31',notas:'',recurrente:true},
+    {id:5,nombre:'Dormir antes de las 23hs',tipo:'diario',cat:'Salud',meta:1,unidad:'vez',inicio:new Date(TODAY.getTime()-2*86400000).toISOString(),fin:'2026-12-31',notas:'',recurrente:true},
+  ];
+  // Registros semana actual
+  registros=[
+    {id:1,objId:1,nota:'Gym piernas 45 min',fecha:hoy,valor:1},
+    {id:2,objId:1,nota:'Entrenamiento espalda',fecha:hoy,valor:1},
+    {id:3,objId:2,nota:'Leí 12 páginas de Atomic Habits',fecha:hoy,valor:12},
+    {id:4,objId:4,nota:'Duolingo 30 min',fecha:hoy,valor:1},
+    {id:5,objId:4,nota:'Clase de inglés Zoom',fecha:new Date(TODAY.getTime()-86400000).toISOString(),valor:1},
+    {id:6,objId:5,nota:'Me dormí a las 22:45',fecha:hoy,valor:1},
+    {id:7,objId:3,nota:'Transferí $200',fecha:hoy,valor:200},
+    // Semana pasada
+    {id:8,objId:1,nota:'Gym semana anterior - lunes',fecha:lunesPasado.toISOString(),valor:1},
+    {id:9,objId:1,nota:'Gym semana anterior - miércoles',fecha:new Date(lunesPasado.getTime()+2*86400000).toISOString(),valor:1},
+    {id:10,objId:1,nota:'Gym semana anterior - viernes',fecha:new Date(lunesPasado.getTime()+4*86400000).toISOString(),valor:1},
+    {id:11,objId:4,nota:'Inglés lunes pasado',fecha:lunesPasado.toISOString(),valor:1},
+    {id:12,objId:4,nota:'Inglés martes pasado',fecha:new Date(lunesPasado.getTime()+86400000).toISOString(),valor:1},
+    {id:13,objId:4,nota:'Inglés miércoles pasado',fecha:new Date(lunesPasado.getTime()+2*86400000).toISOString(),valor:1},
+    {id:14,objId:4,nota:'Inglés jueves pasado',fecha:new Date(lunesPasado.getTime()+3*86400000).toISOString(),valor:1},
+    {id:15,objId:4,nota:'Inglés viernes pasado',fecha:new Date(lunesPasado.getTime()+4*86400000).toISOString(),valor:1},
+  ];
+  save();
+}
+
+function save(){
+  localStorage.setItem('obj3',JSON.stringify(objetivos));
+  localStorage.setItem('reg3',JSON.stringify(registros));
+}
+
+// ── LÓGICA PROGRESO ────────────────────────────────────
+function getRegsEnPeriodo(objId, tipo, refDate){
+  const ps = periodStart(refDate, tipo);
+  const pe = nextPeriod(tipo, ps);
+  return registros.filter(r=>{
+    if(r.objId!==objId)return false;
+    const d=new Date(r.fecha);
+    return d>=ps && d<pe;
+  });
+}
+
+function getProgressActual(obj){
+  const regs = getRegsEnPeriodo(obj.id, obj.tipo, TODAY);
+  const total = regs.reduce((s,r)=>s+(r.valor||1),0);
+  return {total, pct:Math.min(Math.round((total/obj.meta)*100),100)};
+}
+
+function getStatus(obj){
+  const {pct}=getProgressActual(obj);
+  const fin=new Date(obj.fin);
+  if(pct>=100)return'completado';
+  if(!obj.recurrente && fin<TODAY)return'vencido';
+  if(pct>0)return'progreso';
+  return'pendiente';
+}
+
+// Obtener todos los períodos históricos de un objetivo
+function getHistorialPeriodos(obj){
+  if(!obj.recurrente)return[];
+  const periodos=[];
+  const inicioObj=new Date(obj.inicio);
+  inicioObj.setHours(0,0,0,0);
+  let cursor=new Date(periodStart(inicioObj,obj.tipo));
+  while(nextPeriod(obj.tipo,new Date(cursor))<=inicioObj){cursor=nextPeriod(obj.tipo,cursor);}
+  const ahora=new Date();
+  let limit=0;
+  while(cursor<=ahora && limit<200){
+    limit++;
+    const regs=getRegsEnPeriodo(obj.id,obj.tipo,cursor);
+    const total=regs.reduce((s,r)=>s+(r.valor||1),0);
+    const pct=Math.min(Math.round((total/obj.meta)*100),100);
+    const esPeriodoActual=periodStart(TODAY,obj.tipo).getTime()===cursor.getTime();
+    periodos.push({
+      label:periodLabel(obj.tipo,cursor),
+      total,pct,cumplido:pct>=100,
+      actual:esPeriodoActual,
+      fecha:cursor.toISOString()
+    });
+    cursor=nextPeriod(obj.tipo,cursor);
+  }
+  return periodos.reverse();
+}
+
+function getRacha(obj){
+  if(!obj.recurrente)return 0;
+  const periodos=getHistorialPeriodos(obj).slice().reverse();
+  let racha=0;
+  // No contar período actual en la racha (aún en curso)
+  const relevantes=periodos.filter(p=>!p.actual);
+  for(const p of relevantes){
+    if(p.cumplido)racha++;
+    else break;
+  }
+  return racha;
+}
+
+// ── RENDER ─────────────────────────────────────────────
+function filtrar(obj){
+  if(tabActual==='todos')return true;
+  return obj.tipo===tabActual;
+}
+
+function render(){
+  const filtered=objetivos.filter(filtrar);
+  const container=document.getElementById('view-objetivos');
+  container.innerHTML='';
+  if(!filtered.length){
+    container.innerHTML='<div class="empty"><div class="empty-icon">○</div><p>No hay objetivos para este período.</p></div>';
+  }else{
+    filtered.forEach(obj=>{
+      const {total,pct}=getProgressActual(obj);
+      const status=getStatus(obj);
+      const barColor=pct>=100?'var(--green)':pct>=50?'var(--yellow)':'var(--red)';
+      const chipClass={completado:'s-completado',progreso:'s-progreso',pendiente:'s-pendiente',vencido:'s-vencido'}[status];
+      const statusLabel={completado:'✓ Completado',progreso:'En progreso',pendiente:'Pendiente',vencido:'Vencido'}[status];
+      const racha=getRacha(obj);
+      const ps=periodStart(TODAY,obj.tipo);
+      const pe=nextPeriod(obj.tipo,ps);
+      const periodoLabel=periodLabel(obj.tipo,TODAY);
+
+      const card=document.createElement('div');
+      card.className='goal-card';
+      card.innerHTML=`
+        <div class="gc-top">
+          <div class="gc-name">${obj.nombre}</div>
+          <div class="gc-badges">
+            <span class="badge b-${obj.tipo}">${obj.tipo}</span>
+            ${obj.recurrente?'<span class="badge b-recurrente">↻ recurrente</span>':''}
+          </div>
+        </div>
+        <div class="gc-meta">${obj.cat} · ${periodoLabel}</div>
+        ${racha>=2?`<div class="racha">🔥 ${racha} períodos consecutivos cumplidos</div>`:''}
+        <div class="gc-progress">
+          <div class="bar-bg"><div class="bar-fill" style="width:${pct}%;background:${barColor}"></div></div>
+          <span class="pct">${pct}%</span>
+        </div>
+        <div class="gc-counts">${total} / ${obj.meta} ${obj.unidad} este período</div>
+        <div class="gc-bottom">
+          <span class="status-chip ${chipClass}">${statusLabel}</span>
+          <div class="gc-btns">
+            ${obj.recurrente?`<button class="btn-xs" onclick="verHistorial(${obj.id})">Historial</button>`:''}
+            <button class="btn-xs" onclick="editarObj(${obj.id})">Editar</button>
+            <button class="btn-xs red" onclick="eliminarObj(${obj.id})">Eliminar</button>
+          </div>
+        </div>
+      `;
+      container.appendChild(card);
+    });
+  }
+
+  // summary
+  document.getElementById('s-total').textContent=objetivos.length;
+  document.getElementById('s-comp').textContent=objetivos.filter(o=>getStatus(o)==='completado').length;
+  document.getElementById('s-prog').textContent=objetivos.filter(o=>getStatus(o)==='progreso').length;
+  document.getElementById('s-desc').textContent=objetivos.filter(o=>['pendiente','vencido'].includes(getStatus(o))).length;
+}
+
+function renderHistReciente(){
+  const sorted=[...registros].sort((a,b)=>new Date(b.fecha)-new Date(a.fecha)).slice(0,20);
+  const el=document.getElementById('hist-reciente');
+  if(!sorted.length){el.innerHTML='<div class="empty"><p>Sin registros aún.</p></div>';return;}
+  el.innerHTML=sorted.map(r=>{
+    const obj=objetivos.find(o=>o.id===r.objId);
+    return`<div class="hist-item"><div class="hist-dot"></div><div class="hist-body">
+      <div class="hist-obj">${obj?obj.nombre:'—'}</div>
+      <div class="hist-nota">${r.nota}</div>
+      <div class="hist-fecha">${fmtDate(r.fecha)} · +${r.valor} ${obj?obj.unidad:''}</div>
+    </div></div>`;
+  }).join('');
+}
+
+function renderResumen(){
+  const completados=objetivos.filter(o=>getStatus(o)==='completado');
+  const enProgreso=objetivos.filter(o=>getStatus(o)==='progreso');
+  const descuidados=objetivos.filter(o=>['pendiente','vencido'].includes(getStatus(o)));
+  const prom=objetivos.length?Math.round(objetivos.reduce((s,o)=>s+getProgressActual(o).pct,0)/objetivos.length):0;
+  const mejorRacha=objetivos.filter(o=>o.recurrente).map(o=>({n:o.nombre,r:getRacha(o)})).sort((a,b)=>b.r-a.r)[0];
+
+  document.getElementById('resumen-box').innerHTML=`
+    <h3>Resumen general</h3>
+    <div class="res-section"><h4>Progreso promedio del período actual</h4>
+      <div class="res-item" style="font-size:24px;font-weight:500;color:var(--green)">${prom}%</div>
+    </div>
+    ${completados.length?`<div class="res-section"><h4>✓ Completados (${completados.length})</h4>${completados.map(o=>`<div class="res-item">· ${o.nombre}</div>`).join('')}</div>`:''}
+    ${enProgreso.length?`<div class="res-section"><h4>→ En progreso (${enProgreso.length})</h4>${enProgreso.map(o=>`<div class="res-item">· ${o.nombre} — ${getProgressActual(o).pct}%</div>`).join('')}</div>`:''}
+    ${descuidados.length?`<div class="res-section"><h4>⚠ Descuidados (${descuidados.length})</h4>${descuidados.map(o=>`<div class="res-item">· ${o.nombre}</div>`).join('')}</div>`:''}
+    ${mejorRacha&&mejorRacha.r>0?`<div class="res-section"><h4>🔥 Mejor racha</h4><div class="res-item">${mejorRacha.n} — ${mejorRacha.r} períodos consecutivos</div></div>`:''}
+    <div class="res-section"><h4>Recomendación</h4>
+      <div class="res-item">${descuidados.length?'Enfocate en retomar: '+descuidados[0].nombre:'¡Vas muy bien! Mantené la constancia en todos tus objetivos.'}</div>
+    </div>
+  `;
+}
+
+// ── ACCIONES ───────────────────────────────────────────
+function setTab(t){
+  tabActual=t;
+  document.querySelectorAll('.tab').forEach((el,i)=>{
+    el.classList.toggle('active',['diario','semanal','mensual','anual','todos'][i]===t);
+  });
+  render();
+}
+
+function setView(v){
+  viewActual=v;
+  ['objetivos','registrar','agregar','resumen'].forEach(x=>{
+    document.getElementById('view-'+x).style.display=x===v?'block':'none';
+  });
+  ['objetivos','registrar','agregar','resumen'].forEach(x=>{
+    document.getElementById('nav-'+x).classList.toggle('active',x===v);
+  });
+  if(v==='registrar'){renderSelectObj();renderHistReciente()}
+  if(v==='resumen')renderResumen();
+  window.scrollTo(0,0);
+}
+
+function renderSelectObj(){
+  const sel=document.getElementById('reg-obj');
+  sel.innerHTML='<option value="">Seleccioná un objetivo...</option>';
+  objetivos.forEach(o=>{
+    const opt=document.createElement('option');
+    opt.value=o.id;opt.textContent=o.nombre;
+    sel.appendChild(opt);
+  });
+  sel.onchange=function(){
+    const obj=objetivos.find(o=>o.id===parseInt(this.value));
+    document.getElementById('reg-unidad-label').textContent=obj?obj.unidad:'';
+  };
+}
+
+function registrarAvance(){
+  const objId=parseInt(document.getElementById('reg-obj').value);
+  const nota=document.getElementById('reg-nota').value.trim();
+  const valor=parseFloat(document.getElementById('reg-valor').value)||1;
+  if(!objId||!nota){alert('Seleccioná un objetivo y escribí una nota.');return;}
+  registros.push({id:Date.now(),objId,nota,fecha:new Date().toISOString(),valor});
+  save();
+  document.getElementById('reg-nota').value='';
+  document.getElementById('reg-valor').value='1';
+  renderHistReciente();render();
+  const obj=objetivos.find(o=>o.id===objId);
+  const {pct}=getProgressActual(obj);
+  alert(`¡Avance registrado! Progreso actual: ${pct}%`);
+}
+
+function toggleRec(){
+  recurrente=!recurrente;
+  document.getElementById('toggle-rec').classList.toggle('on',recurrente);
+}
+
+function agregarObjetivo(){
+  const nombre=document.getElementById('n-nombre').value.trim();
+  const meta=parseFloat(document.getElementById('n-meta').value);
+  if(!nombre||!meta){alert('Completá el nombre y la meta.');return;}
+  objetivos.push({
+    id:Date.now(),nombre,
+    tipo:document.getElementById('n-tipo').value,
+    cat:document.getElementById('n-cat').value,
+    meta,unidad:document.getElementById('n-unidad').value||'veces',
+    inicio:document.getElementById('n-inicio').value||TODAY.toISOString(),
+    fin:document.getElementById('n-fin').value||'2026-12-31',
+    notas:document.getElementById('n-notas').value,
+    recurrente
+  });
+  save();
+  ['n-nombre','n-meta','n-unidad','n-notas'].forEach(id=>document.getElementById(id).value='');
+  setView('objetivos');render();
+}
+
+function eliminarObj(id){
+  if(!confirm('¿Eliminar este objetivo y todos sus registros?'))return;
+  objetivos=objetivos.filter(o=>o.id!==id);
+  registros=registros.filter(r=>r.objId!==id);
+  save();render();
+}
+
+function editarObj(id){
+  const obj=objetivos.find(o=>o.id===id);
+  editId=id;
+  document.getElementById('e-nombre').value=obj.nombre;
+  document.getElementById('e-meta').value=obj.meta;
+  document.getElementById('e-unidad').value=obj.unidad;
+  document.getElementById('e-fin').value=obj.fin;
+  document.getElementById('m-edit').classList.add('open');
+}
+
+function guardarEdit(){
+  const obj=objetivos.find(o=>o.id===editId);
+  obj.nombre=document.getElementById('e-nombre').value;
+  obj.meta=parseFloat(document.getElementById('e-meta').value);
+  obj.unidad=document.getElementById('e-unidad').value;
+  obj.fin=document.getElementById('e-fin').value;
+  save();render();closeM('m-edit');
+}
+
+function verHistorial(id){
+  const obj=objetivos.find(o=>o.id===id);
+  const periodos=getHistorialPeriodos(obj);
+  document.getElementById('mh-title').textContent=obj.nombre;
+  const cumplidos=periodos.filter(p=>p.cumplido).length;
+  const total=periodos.length;
+  document.getElementById('mh-body').innerHTML=`
+    <p style="font-size:13px;color:var(--muted);margin-bottom:12px">${cumplidos} de ${total} períodos cumplidos · ${total?Math.round(cumplidos/total*100):0}% de consistencia</p>
+    <div class="period-hist">
+      ${periodos.map(p=>`
+        <div class="period-row">
+          <span class="period-label">${p.label}${p.actual?' <em>(actual)</em>':''}</span>
+          <span class="period-val ${p.cumplido?'period-ok':'period-no'}">${p.total}/${obj.meta} ${obj.unidad} · ${p.pct}%${p.cumplido?' ✓':''}</span>
+        </div>
+      `).join('')}
+    </div>
+  `;
+  document.getElementById('m-hist').classList.add('open');
+}
+
+function closeM(id){document.getElementById(id).classList.remove('open')}
+
+// Fecha
+document.getElementById('fecha-hoy').innerHTML=TODAY.toLocaleDateString('es-UY',{weekday:'long',day:'numeric',month:'long'});
+
+// Cerrar modal al tocar overlay
+document.querySelectorAll('.overlay').forEach(el=>{
+  el.addEventListener('click',function(e){if(e.target===this)this.classList.remove('open')});
+});
+
+render();
+</script>
+
+
+</body></html>
